@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Divine Remedies — Plant-Based Skin Rescue</title>
+<meta name="description" content="Plant-based skin salves that relieve itching fast, calm inflammation and support faster skin recovery. Rooted in Native American healing traditions. Made in the USA.">
+<meta property="og:title" content="Divine Remedies — When Skin Is Under Attack, We Respond.">
+<meta property="og:description" content="All-natural Skin Rescue, Tattoo Rescue and Lip Rescue. Crafted by the earth, guided by the Divine.">
+<meta property="og:image" content="img/skin-rescue-1oz.jpg">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body data-page="home">
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">All-Natural · Plant-Based · Made in the USA</div>
+      <h1>When Skin Is Under Attack, <em>We Respond.</em></h1>
+      <p class="lead">Relieves itching fast. Calms inflammation. Supports faster skin recovery — even under extreme conditions.</p>
+      <ul class="checks">
+        <li>Backed by 28 years in the medical field</li>
+        <li>Rooted in Native American healing traditions</li>
+        <li>Created for relentless outdoor life</li>
+        <li>Tested in professional combat sports</li>
+      </ul>
+      <div class="hero-btns">
+        <a class="btn" href="shop.html">Shop the Remedies</a>
+        <a class="btn ghost" href="about.html">Our Story</a>
+      </div>
+    </div>
+    <div class="hero-art"><img src="img/hero.webp" alt="A bundle of fresh plantain leaves tied with twine"></div>
+  </div>
+</section>
+
+<div class="trust"><div class="wrap"><ul>
+  <li>Made in the USA</li><li>100% Natural</li><li>Fragrance Free</li><li>Chemical Free</li><li>Paraben Free</li><li>Triple Filtered</li><li>Outdoor Proven</li>
+</ul></div></div>
+
+<section>
+  <div class="wrap">
+    <div class="center">
+      <div class="eyebrow">The Remedies</div>
+      <h2>Shop Skin Rescue</h2>
+      <p class="lead">Handcrafted, triple-filtered salves and balms powered by our PhytØcomplex™ botanical synergy.</p>
+    </div>
+    <div class="grid" id="products"></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap split">
+    <img class="rounded reveal" src="img/herbs-tall.jpg" alt="Fresh herbs and botanicals" loading="lazy" style="max-height:560px;width:100%;object-fit:cover">
+    <div class="reveal">
+      <img class="leaf-mark" src="img/leaf.png" alt="">
+      <div class="eyebrow">What’s Inside</div>
+      <h2>PhytØcomplex™</h2>
+      <p style="margin-top:16px">Our unique cold-infused oil is meticulously crafted by slowly infusing time-honored botanicals — plantain and lemon balm leaves — into extra virgin olive oil, then harmoniously blended with PhytØcomplex™, our proprietary botanical synergy blend, and organic beeswax.</p>
+      <p style="margin-top:12px">This thoughtfully formulated composition delivers a rich yet breathable, skin-loving texture. Each batch is handcrafted with exceptional care and triple-filtered to ensure purity, consistency, and the highest standard of quality.</p>
+      <p class="quote">“Crafted by the earth, guided by the Divine.”</p>
+      <p>My loved ones use our products daily, so I make sure only the purest ingredients go into them.</p>
+      <p class="quote-by" style="margin-top:8px">— TEMRE MORGAN, FOUNDER</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="center">
+      <div class="eyebrow">Testimonials</div>
+      <h2>What People Are Saying</h2>
+    </div>
+    <div class="tgrid" id="reviews"></div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap split reveal">
+    <div>
+      <div class="eyebrow">Born From Frustration</div>
+      <h2>Made for skin that won’t quit.</h2>
+      <p style="margin-top:16px">After years of severe reactions to tick and chigger bites, poison oak, and poison ivy — and 28 years in the medical field trying everything available — our founder created her own relief, drawing on her Native American heritage and the tradition of using the land to heal.</p>
+      <p style="margin-top:12px">Then came the surprise: as a Cut Woman in professional combat sports, she saw the same formula visibly reduce swelling and improve recovery on fighters’ cuts and bruises.</p>
+      <p style="margin-top:24px"><a class="btn ghost" href="about.html">Read Our Story</a></p>
+    </div>
+    <img class="rounded" src="img/skin-rescue-2oz.jpg" alt="Skin Rescue 2 oz salve on display" loading="lazy" style="max-height:520px;width:100%;object-fit:cover">
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="circle reveal">
+      <div class="eyebrow" style="color:var(--sage)">Join Us</div>
+      <h2>The Divine Remedies Inner Circle</h2>
+      <p>Early product releases. Herbal education. Exclusive offers.</p>
+      <form class="signup" id="signup"><input type="email" placeholder="Your email address" aria-label="Email address" required><button class="btn light" type="submit">Get Early Access</button></form>
+      <div class="msg" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<script src="products.js"></script>
+<script src="site.js"></script>
+<script>
+  renderProducts('#products');
+  renderTestimonials('#reviews');
+  initSignup('#signup');
+  initReveal();
+</script>
+</body>
+</html>

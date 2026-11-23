@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shipping, Returns &amp; Privacy — Divine Remedies</title>
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body data-page="policies">
+
+<div class="pagehead">
+  <div class="eyebrow">Policies</div>
+  <h1>Shipping, Returns &amp; Privacy</h1>
+</div>
+
+<section>
+  <div class="wrap prose">
+    <h2 id="shipping">Shipping Policy</h2>
+    <p>Orders are processed and shipped within 2–3 business days.</p>
+    <p>All domestic and international orders are shipped via the United States Postal Service (USPS) using First Class or Priority Mail at our discretion. Domestic shipping is a flat <span id="shipFlat">$8.60</span><span id="shipFree">, and orders of $35 or more ship free</span>.</p>
+    <p>Domestic orders typically arrive within 4–7 business days. International orders may take up to 21 business days to arrive.</p>
+    <p>Please note that delays caused by weather or other circumstances beyond our control are not the responsibility of Divine Remedies LLC. We are also not responsible for delays caused by USPS.</p>
+
+    <h2 id="returns">Return Policy</h2>
+    <p>Customers may return unused products for a refund within 14 days of delivery.</p>
+    <p>We do not accept returns due to missed promotions or price adjustments.</p>
+    <p>Customers are responsible for return shipping costs and for ensuring items are packaged safely.</p>
+    <p>Due to the nature of our products, we cannot accept returns on any products that have been opened or used. Any returned items that are opened or used will be discarded, and the cost of those items will be deducted from the refund.</p>
+    <p>Orders returned as undeliverable for reasons not caused by Divine Remedies LLC will be refunded minus the original shipping cost.</p>
+
+    <h2 id="lost">Lost or Damaged Packages</h2>
+    <p>In rare cases, USPS may lose or damage packages.</p>
+    <p>If this occurs, we guarantee all orders and will either replace or refund your order at our discretion. We will also file a claim with USPS.</p>
+    <p>Customers must cooperate with the claims process. Failure to do so may result in forfeiture of replacement or refund.</p>
+
+    <h2 id="privacy">Privacy</h2>
+    <p>We collect only what we need to fill your order and stay in touch: your name, email, phone (if given), and shipping address.</p>
+    <p>Payments are processed securely by PayPal. Your card details are entered on PayPal’s secure checkout and are never seen or stored by Divine Remedies.</p>
+    <p>If you join our Inner Circle, we’ll use your email to send product news and offers. You can unsubscribe at any time.</p>
+    <p>We never sell or rent your personal information. Your cart is saved only in your own browser so it’s still there when you come back.</p>
+    <p>Questions? Email <a class="js-email" href="mailto:support@divine-remedies.org">support@divine-remedies.org</a>.</p>
+  </div>
+</section>
+
+<script src="products.js"></script>
+<script src="site.js"></script>
+<script>
+  document.getElementById('shipFlat').textContent = money(SITE.shippingFlat);
+  document.getElementById('shipFree').textContent = SITE.freeShippingOver > 0 ? `, and orders of $${SITE.freeShippingOver} or more ship free` : '';
+</script>
+</body>
+</html>

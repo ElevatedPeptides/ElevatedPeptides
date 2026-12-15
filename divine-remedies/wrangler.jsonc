@@ -1,0 +1,9 @@
+// Cloudflare settings for the Divine Remedies website.
+// This folder is a plain static site: Cloudflare serves the files as they are.
+{
+  "name": "divine-remedies",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "."
+  }
+}

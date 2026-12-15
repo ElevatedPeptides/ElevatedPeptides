@@ -26,7 +26,7 @@ const SITE = {
      Get it at developer.paypal.com → Apps & Credentials → Live → your app → Client ID.
      (The Client ID is meant to be public — never paste the "Secret" here.)
      Leave it empty and customers can still place orders by email instead. */
-  paypalClientId: '',
+  paypalClientId: 'BAA9uE2aGnGPJnAX3L4SQq4jy7PE7xbFuC_pMxznEOIlmbV0bsVW0Ef47VpKL0QDK5tuH37tivZ_QxoMSM',
 
   /* ── Inner Circle email signup (Mailchimp) ──
      Paste your Mailchimp embedded-form URL here (Mailchimp → Audience → Signup forms →

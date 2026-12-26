@@ -61,40 +61,28 @@ Until then, signups open an email to you with the person's address.
 
 ---
 
-## 4. Put the site online free (Cloudflare Pages)
+## 4. Your site is online (Cloudflare)
 
-1. Go to **dash.cloudflare.com** and make a free account.
-2. Click **Workers & Pages → Create → Pages → Upload assets**.
-3. Name the project `divine-remedies` and drag in **everything inside this `divine-remedies` folder**.
-4. Click **Deploy**. Your site is live at `divine-remedies.pages.dev`. Test it there first.
+- Live at **divineremediesco.com** and **www.divineremediesco.com**.
+- Hosted free on Cloudflare: **Workers & Pages → divine-remedies** (same account as the peptide site).
+- Domain bought at **Porkbun**; its nameservers point to Cloudflare (`keyla.ns.cloudflare.com`, `piotr.ns.cloudflare.com`).
+- Keep **auto-renew on** for divineremediesco.com in Porkbun.
 
-To update later: same project → **Create new deployment** → drag the folder in again.
+**To update the site after a change:** Cloudflare → Workers & Pages → **divine-remedies** →
+**New deployment** → upload the new files (the zip Claude gives you, unzipped) → **Deploy**.
 
 ---
 
-## 5. Move divine-remedies.org off IONOS
+## 5. Email
 
-**Do this only after the new site looks right on the `.pages.dev` link.**
-
-1. In Cloudflare: **Add a site** → type `divine-remedies.org` → **Free** plan.
-   Cloudflare gives you **2 nameservers**. Copy them.
-2. Log into **IONOS → Domains & SSL → divine-remedies.org → Nameservers**.
-   Choose custom nameservers, paste the two Cloudflare ones, and save.
-3. Back in Cloudflare: **Workers & Pages → divine-remedies → Custom domains** →
-   add `divine-remedies.org` and `www.divine-remedies.org`.
-
-**⚠️ Before you cancel anything at IONOS, check your email.** If `support@divine-remedies.org` is an
-IONOS mailbox, it will stop working when the nameservers change. Free fix: in Cloudflare turn on
-**Email → Email Routing** and forward `support@divine-remedies.org` to your Gmail. Set that up
-*before* switching nameservers.
-
-After the new site is live and orders are coming through, you can:
-- Cancel the IONOS **WordPress hosting** plan. Keep the **domain**, or transfer it to Cloudflare to save more.
-- Cancel The Free Website Guys plan.
-- In WooCommerce/Stripe, nothing else is needed. Your PayPal account stays exactly as it is.
+- **support@divineremediesco.com** forwards to your Gmail (Cloudflare → divineremediesco.com → **Email → Email Routing**).
+- Your old IONOS mailbox (support@divine-remedies.org) was backed up into **Thunderbird → Local Folders** on your computer.
+- **Before cancelling IONOS**, the old domain divine-remedies.org should forward to the new site and its email to your Gmail,
+  so old links, labels and contacts still reach you.
 
 ---
 
 ## Your settings today (copied from the old site)
 - Shipping: **$8.60 USPS flat rate, free on orders $35+**, no sales tax
+- Payments: PayPal (cards, PayPal, Venmo), app **Divine Remedies Website** in developer.paypal.com
 - Products: Lip Rescue $6 · Skin Rescue 1 oz $15 · Skin Rescue 2 oz $25 · Tattoo Rescue $15

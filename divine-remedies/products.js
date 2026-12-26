@@ -9,7 +9,7 @@
 const SITE = {
   name: 'Divine Remedies',
   tagline: 'Crafted by the earth, guided by the Divine',
-  email: 'support@divine-remedies.org',
+  email: 'support@divineremediesco.com',
   phoneCall: '1-479-385-2999',
   phoneText: '1-800-605-3988',
   address: '1004 S. Mt. Olive St. Ste A1042, Siloam Springs, AR 72761',

@@ -67,6 +67,9 @@ Until then, signups open an email to you with the person's address.
 - Hosted free on Cloudflare: **Workers & Pages → divine-remedies** (same account as the peptide site).
 - Domain bought at **Porkbun**; its nameservers point to Cloudflare (`keyla.ns.cloudflare.com`, `piotr.ns.cloudflare.com`).
 - Keep **auto-renew on** for divineremediesco.com in Porkbun.
+- **Old domain divine-remedies.org** (printed on all product labels): also at **Porkbun** (transferred from IONOS, Dec 2026),
+  nameservers on Cloudflare. A Cloudflare **Redirect Rule** ("Send to new site", divine-remedies.org → Rules → Redirect Rules)
+  sends every visit to https://divineremediesco.com. Keep its auto-renew on too, so old labels keep working.
 
 **To update the site after a change:** Cloudflare → Workers & Pages → **divine-remedies** →
 **New deployment** → upload the new files (the zip Claude gives you, unzipped) → **Deploy**.
@@ -77,8 +80,8 @@ Until then, signups open an email to you with the person's address.
 
 - **support@divineremediesco.com** forwards to your Gmail (Cloudflare → divineremediesco.com → **Email → Email Routing**).
 - Your old IONOS mailbox (support@divine-remedies.org) was backed up into **Thunderbird → Local Folders** on your computer.
-- **Before cancelling IONOS**, the old domain divine-remedies.org should forward to the new site and its email to your Gmail,
-  so old links, labels and contacts still reach you.
+- **support@divine-remedies.org** also forwards to your Gmail (Cloudflare → divine-remedies.org → **Email → Email Routing**).
+- IONOS (WordPress hosting, mailbox, AI Search Manager) was cancelled by phone in Dec 2026. Nothing runs there anymore.
 
 ---
 

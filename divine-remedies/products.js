@@ -21,6 +21,12 @@ const SITE = {
   shippingFlat: 8.60,       // USPS flat rate
   freeShippingOver: 35,     // orders of $35+ ship free (set to 0 to turn off)
 
+  /* ── Info for Google's product listings (must match policies.html) ── */
+  siteUrl: 'https://divineremediesco.com/',
+  handlingDays: [2, 3],     // business days to ship an order
+  transitDays: [4, 7],      // business days in the mail (USA)
+  returnDays: 14,           // days customers have to return unused products
+
   /* ── PayPal checkout ──
      Paste your PayPal "Client ID" between the quotes to turn on card / PayPal / Venmo payments.
      Get it at developer.paypal.com → Apps & Credentials → Live → your app → Client ID.

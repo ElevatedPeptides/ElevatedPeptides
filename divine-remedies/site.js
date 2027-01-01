@@ -271,6 +271,43 @@ window.initSignup = sel => {
   };
 };
 
+/* ───────── product info for Google (structured data) ─────────
+   Built from products.js so prices, stock and shipping always match the shop. */
+window.addProductData = () => {
+  const abs = path => new URL(path, SITE.siteUrl).href;
+  const days = ([min, max]) => ({'@type':'QuantitativeValue', minValue:min, maxValue:max, unitCode:'DAY'});
+  const offer = p => ({
+    '@type':'Offer',
+    url: abs('shop#' + p.key),
+    price: p.price.toFixed(2), priceCurrency:'USD',
+    availability: 'https://schema.org/' + (p.inStock ? 'InStock' : 'OutOfStock'),
+    itemCondition: 'https://schema.org/NewCondition',
+    seller: {'@type':'Organization', name:SITE.name},
+    shippingDetails: {
+      '@type':'OfferShippingDetails',
+      shippingRate: {'@type':'MonetaryAmount', currency:'USD',
+        value: (SITE.freeShippingOver > 0 && p.price >= SITE.freeShippingOver ? 0 : SITE.shippingFlat).toFixed(2)},
+      shippingDestination: {'@type':'DefinedRegion', addressCountry:'US'},
+      deliveryTime: {'@type':'ShippingDeliveryTime', handlingTime:days(SITE.handlingDays), transitTime:days(SITE.transitDays)},
+    },
+    hasMerchantReturnPolicy: {
+      '@type':'MerchantReturnPolicy',
+      applicableCountry:'US',
+      returnPolicyCategory:'https://schema.org/MerchantReturnFiniteReturnWindow',
+      merchantReturnDays: SITE.returnDays,
+      returnMethod:'https://schema.org/ReturnByMail',
+      returnFees:'https://schema.org/ReturnFeesCustomerResponsibility',
+    },
+  });
+  const tag = document.createElement('script');
+  tag.type = 'application/ld+json';
+  tag.textContent = JSON.stringify({'@context':'https://schema.org', '@graph': PRODUCTS.map(p => ({
+    '@type':'Product', '@id':abs('shop#' + p.key), sku:p.key, name:productLabel(p),
+    description:p.body, image:[abs(p.img)], brand:{'@type':'Brand', name:SITE.name}, offers:offer(p),
+  }))});
+  document.head.appendChild(tag);
+};
+
 /* ───────── scroll reveal ───────── */
 window.initReveal = () => {
   if (!('IntersectionObserver' in window)) { document.querySelectorAll('.reveal').forEach(e => e.classList.add('in')); return; }

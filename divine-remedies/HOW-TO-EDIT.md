@@ -15,6 +15,8 @@ Nothing to update and nothing that "crashes."
 | `products.js` | **Products, prices, descriptions, reviews, contact info, shipping, PayPal & Mailchimp settings.** Edit this one first. |
 | `index.html` | Home page |
 | `shop.html` | Shop page |
+| `skin-rescue-1oz.html`, `skin-rescue-2oz.html`, `tattoo-rescue.html`, `lip-rescue.html` | Each product's own page. Text and prices come from `products.js`. A new product needs its own page too (ask Claude) |
+| `sitemap.xml` | List of pages for Google |
 | `about.html` | Our Story |
 | `policies.html` | Shipping, returns & privacy |
 | `contact.html` | Contact page |

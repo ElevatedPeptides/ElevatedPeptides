@@ -3,6 +3,7 @@
    - price: number in dollars (6 = $6.00)
    - inStock: true / false
    - img: image file inside the img/ folder
+   - page: the product's own web page ('lip-rescue' means lip-rescue.html)
    ══════════════════════════════════════════════════════════════════════ */
 
 /* Your business info — used in the header, footer, contact page and order emails */
@@ -44,7 +45,7 @@ const SITE = {
 
 const PRODUCTS = [
   {
-    key: 'skin1', name: 'Skin Rescue', size: '1 oz', price: 15, inStock: true, featured: true,
+    key: 'skin1', page: 'skin-rescue-1oz', name: 'Skin Rescue', size: '1 oz', price: 15, inStock: true, featured: true,
     img: 'img/skin-rescue-1oz.jpg',
     tagline: 'Fast relief for bites, cuts, and irritated skin.',
     bullets: ['Stops itching fast', 'Reduces inflammation', 'Supports skin healing'],
@@ -56,7 +57,7 @@ const PRODUCTS = [
     note: 'Also available in a larger 2 oz size for extended use.',
   },
   {
-    key: 'skin2', name: 'Skin Rescue', size: '2 oz', price: 25, inStock: true,
+    key: 'skin2', page: 'skin-rescue-2oz', name: 'Skin Rescue', size: '2 oz', price: 25, inStock: true,
     img: 'img/skin-rescue-2oz.jpg',
     tagline: 'The same powerful formula in a larger size.',
     bullets: ['Stops itching fast', 'Reduces inflammation', 'Supports skin healing'],
@@ -67,7 +68,7 @@ const PRODUCTS = [
     whoFor: ['Bug bites (ticks, chiggers, etc.)', 'Minor cuts and abrasions', 'Poison ivy / oak', 'Rashes and irritated skin'],
   },
   {
-    key: 'tattoo', name: 'Tattoo Rescue', size: '', price: 15, inStock: true,
+    key: 'tattoo', page: 'tattoo-rescue', name: 'Tattoo Rescue', size: '', price: 15, inStock: true,
     img: 'img/tattoo-rescue.jpg',
     tagline: 'Protect your ink while it heals.',
     bullets: ['Reduces itching during healing', 'Supports clean, smooth recovery', 'Protects your investment'],
@@ -79,7 +80,7 @@ const PRODUCTS = [
     note: 'Your tattoo is more than art — it’s an investment. Proper aftercare determines how well it heals, how vibrant it stays, and how long it lasts.',
   },
   {
-    key: 'lip', name: 'Lip Rescue', size: '', price: 6, inStock: true,
+    key: 'lip', page: 'lip-rescue', name: 'Lip Rescue', size: '', price: 6, inStock: true,
     img: 'img/lip-rescue.jpg',
     tagline: 'Deep hydration for dry, cracked lips — fast.',
     bullets: ['Repairs dry, cracked lips', 'Soothes irritation fast', 'Non-greasy, everyday use'],

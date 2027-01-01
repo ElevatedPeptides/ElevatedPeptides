@@ -38,7 +38,7 @@ document.body.insertAdjacentHTML('beforeend', `
         <a href="${SITE.facebook}" target="_blank" rel="noopener" aria-label="Facebook">${ICON.fb}</a>
       </div>
     </div>
-    <div><h4>Shop</h4><ul>${PRODUCTS.map(p=>`<li><a href="shop.html#${p.key}">${esc(productLabel(p))}</a></li>`).join('')}</ul></div>
+    <div><h4>Shop</h4><ul>${PRODUCTS.map(p=>`<li><a href="${p.page}.html">${esc(productLabel(p))}</a></li>`).join('')}</ul></div>
     <div><h4>Help</h4><ul>
       <li><a href="about.html">Our Story</a></li>
       <li><a href="contact.html">Contact Us</a></li>
@@ -66,7 +66,6 @@ document.body.insertAdjacentHTML('beforeend', `
   <div class="df" id="drawerFoot"></div>
 </aside>
 
-<div class="modal" id="productModal"><div class="mbox"><button class="x" data-close aria-label="Close">×</button><div id="productModalBody"></div></div></div>
 <div class="modal" id="doneModal"><div class="mbox" style="max-width:560px"><button class="x" data-close aria-label="Close">×</button><div class="sent" id="doneBody"></div></div></div>
 <div class="toast" id="toast"></div>`);
 
@@ -217,36 +216,40 @@ function showDone(html){ $('#doneBody').innerHTML = html; $('#doneModal').classL
 /* ───────── product cards & details ───────── */
 window.productCard = p => `
   <article class="card reveal" id="${p.key}">
-    <div class="ph" data-open="${p.key}"><img src="${p.img}" alt="${esc(productLabel(p))}" loading="lazy"></div>
+    <a class="ph" href="${p.page}.html"><img src="${p.img}" alt="${esc(productLabel(p))}" loading="lazy"></a>
     <div class="bd">
       ${p.size ? `<div class="size">${esc(p.size)}</div>` : ''}
-      <h3>${esc(p.name)}</h3>
+      <h3><a href="${p.page}.html">${esc(p.name)}</a></h3>
       <p class="tl">${esc(p.tagline)}</p>
-      <button class="linkish" data-open="${p.key}">Details</button>
+      <a class="linkish" href="${p.page}.html">Details</a>
       <div class="row"><span class="price">${money(p.price)}</span>
         <button class="btn" ${p.inStock ? '' : 'disabled'} onclick="addToCart('${p.key}')">${p.inStock ? 'Add to Cart' : 'Sold Out'}</button></div>
     </div>
   </article>`;
 
-function openProduct(key){
+/* fills in a product's own page (lip-rescue.html etc.) from products.js */
+window.renderProductPage = key => {
   const p = prod(key); if (!p) return;
   const li = a => a.map(x => `<li>${esc(x)}</li>`).join('');
-  $('#productModalBody').innerHTML = `<div class="pd">
+  $('#product').innerHTML = `
+    <p class="crumbs"><a href="shop.html">Shop</a> / ${esc(productLabel(p))}</p>
+    <div class="pd page">
     <div class="ph"><img src="${p.img}" alt="${esc(productLabel(p))}"></div>
     <div class="tx">
       <div class="eyebrow">Plant-Based · PhytØcomplex™</div>
-      <h2>${esc(p.name)}${p.size ? ` <span style="font-size:1.1rem;color:var(--twine)">${esc(p.size)}</span>` : ''}</h2>
+      <h1>${esc(p.name)}${p.size ? ` <span class="sz">${esc(p.size)}</span>` : ''}</h1>
       <div class="row"><span class="price">${money(p.price)}</span>
-        <button class="btn" ${p.inStock ? '' : 'disabled'} onclick="addToCart('${p.key}');document.getElementById('productModal').classList.remove('on')">${p.inStock ? 'Add to Cart' : 'Sold Out'}</button></div>
+        <button class="btn" ${p.inStock ? '' : 'disabled'} onclick="addToCart('${p.key}')">${p.inStock ? 'Add to Cart' : 'Sold Out'}</button></div>
+      <p class="shipline">USPS shipping ${money(SITE.shippingFlat)}${SITE.freeShippingOver > 0 ? `, free on orders $${SITE.freeShippingOver}+` : ''}. Ships in ${SITE.handlingDays.join('–')} business days. <a href="policies.html#shipping">Shipping</a> · <a href="policies.html#returns">${SITE.returnDays}-day returns</a></p>
       <p>${esc(p.intro)}</p><p style="margin-top:10px">${esc(p.body)}</p>
-      <h4>Key Benefits</h4><ul>${li(p.benefits)}</ul>
-      <h4>How to Use</h4><p>${esc(p.howTo)}</p>
-      <h4>Who It’s For</h4><ul>${li(p.whoFor)}</ul>
+      <h2>Key Benefits</h2><ul>${li(p.benefits)}</ul>
+      <h2>How to Use</h2><p>${esc(p.howTo)}</p>
+      <h2>Who It’s For</h2><ul>${li(p.whoFor)}</ul>
       ${p.note ? `<p style="margin-top:16px;font-style:italic">${esc(p.note)}</p>` : ''}
     </div></div>`;
-  $('#productModal').classList.add('on');
-}
-document.addEventListener('click', e => { const o = e.target.closest('[data-open]'); if (o) openProduct(o.dataset.open); });
+  renderProducts('#more', PRODUCTS.filter(x => x.key !== key));
+  addProductData(p);
+};
 
 window.renderProducts = (sel, list = PRODUCTS) => { const el = $(sel); if (el) el.innerHTML = list.map(productCard).join(''); };
 window.renderTestimonials = sel => { const el = $(sel); if (el) el.innerHTML = TESTIMONIALS.map(t => `
@@ -273,12 +276,13 @@ window.initSignup = sel => {
 
 /* ───────── product info for Google (structured data) ─────────
    Built from products.js so prices, stock and shipping always match the shop. */
-window.addProductData = () => {
+window.addProductData = p => {
   const abs = path => new URL(path, SITE.siteUrl).href;
   const days = ([min, max]) => ({'@type':'QuantitativeValue', minValue:min, maxValue:max, unitCode:'DAY'});
-  const offer = p => ({
+  const url = abs(p.page);
+  const offer = {
     '@type':'Offer',
-    url: abs('shop#' + p.key),
+    url,
     price: p.price.toFixed(2), priceCurrency:'USD',
     availability: 'https://schema.org/' + (p.inStock ? 'InStock' : 'OutOfStock'),
     itemCondition: 'https://schema.org/NewCondition',
@@ -298,13 +302,13 @@ window.addProductData = () => {
       returnMethod:'https://schema.org/ReturnByMail',
       returnFees:'https://schema.org/ReturnFeesCustomerResponsibility',
     },
-  });
+  };
   const tag = document.createElement('script');
   tag.type = 'application/ld+json';
-  tag.textContent = JSON.stringify({'@context':'https://schema.org', '@graph': PRODUCTS.map(p => ({
-    '@type':'Product', '@id':abs('shop#' + p.key), sku:p.key, name:productLabel(p),
-    description:p.body, image:[abs(p.img)], brand:{'@type':'Brand', name:SITE.name}, offers:offer(p),
-  }))});
+  tag.textContent = JSON.stringify({'@context':'https://schema.org', 
+    '@type':'Product', '@id':url, url, sku:p.key, name:productLabel(p),
+    description:p.body, image:[abs(p.img)], brand:{'@type':'Brand', name:SITE.name}, offers:offer,
+  });
   document.head.appendChild(tag);
 };
 
@@ -318,6 +322,6 @@ window.initReveal = () => {
 renderCart();
 document.addEventListener('DOMContentLoaded', () => {
   window.initReveal();
-  if (location.hash){ const k = location.hash.slice(1); if (prod(k)) setTimeout(() => { document.getElementById(k)?.scrollIntoView({block:'center'}); openProduct(k); }, 150); }
+  if (location.hash){ const k = location.hash.slice(1); if (page === 'shop' && prod(k)) location.replace(prod(k).page + '.html'); }   // older shop.html#lip links
 });
 })();
